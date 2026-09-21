@@ -6,7 +6,7 @@
   const api = globalThis.browser ?? chrome;
   // Selectors: classic LinkedIn DOM, the newer "componentkey" DOM, and the local test fixture.
   const FEED = 'main .scaffold-finite-scroll__content, main [data-finite-scroll-hotkey-context="FEED"], [data-testid="mainFeed"], #ln-mock-feed';
-  const POST = 'div[data-id^="urn:li:activity"], div[data-urn^="urn:li:activity"], div[data-id^="urn:li:aggregate"], .feed-shared-update-v2, [role="listitem"][componentkey*="urn:li:activity"], [data-testid="mainFeed"] > [role="listitem"], .ln-mock-post';
+  const POST = 'div[data-id^="urn:li:activity"], div[data-urn^="urn:li:activity"], div[data-id^="urn:li:aggregate"], .feed-shared-update-v2, [role="listitem"][componentkey*="urn:li:activity"], [role="listitem"][componentkey^="update-card"], [data-testid="mainFeed"] [role="listitem"], .ln-mock-post';
   let enabled = true, n = 0;
 
   const el = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text ?? '' });

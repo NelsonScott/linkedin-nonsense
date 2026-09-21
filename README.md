@@ -56,3 +56,10 @@ of the extension whose manifest also matches `http://127.0.0.1/*`; the shipped m
 - The real post is hidden, not deleted, so LinkedIn's own scripts keep working and the toggle is reversible.
 - Wikipedia is fetched in `background.js` because Firefox applies the page's CSP to content-script
   `fetch()` (LinkedIn's `connect-src` would block it); Chrome does not.
+
+## Verified against the real feed (2026-09-21)
+LinkedIn's current markup has hashed class names and no `urn:li:activity` attributes. Real posts are
+`div[role="listitem"][componentkey^="update-card-…"]`, nested several lazy-mount wrappers below
+`[data-testid="mainFeed"]` (not direct children). v0.2.1 matches that. Tested headless on a snapshot of a
+logged-in Firefox profile: 13 of 13 real posts covered, 0 real post text visible, no nested cards, nav intact.
+If the feed ever shows through again, the selectors in `content.js` (`POST`) are the first thing to re-probe.
