@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><title>mock LinkedIn</title>
+<style>body{font-family:sans-serif;background:#f3f2ef;margin:0} main{max-width:560px;margin:20px auto} .real{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px;margin-bottom:8px}</style></head>
+<body><main><div class="scaffold-finite-scroll__content" id="feed">
+<!-- 1: classic DOM, nested like the real thing: outer div[data-id] wraps .feed-shared-update-v2[data-urn] (both match POST; only the outer may get a card) -->
+<div data-post data-id="urn:li:activity:1"><div><div class="feed-shared-update-v2 real" data-urn="urn:li:activity:1"><b>Real Person</b><p>Thrilled to announce I am thrilled. #grateful</p></div></div></div>
+<!-- 2: bare class only -->
+<div data-post class="feed-shared-update-v2 real"><b>Another Person</b><p>Agree? 👇</p></div>
+<!-- 3: newer componentkey DOM -->
+<div data-post role="listitem" componentkey="expandedurn:li:activity:3FeedType_MAIN_FEED_RELEVANCE" class="real"><b>Recruiter</b><p>Rockstar ninja wanted. Unpaid.</p></div>
+</div>
+<!-- outside the feed container: must NOT be touched (e.g. a post on a profile page) -->
+<div id="outside" class="feed-shared-update-v2 real" data-urn="urn:li:activity:99"><b>Not In Feed</b><p>Leave me alone.</p></div>
+</main>
+<script>setTimeout(()=>{const d=document.createElement('div');d.className='feed-shared-update-v2 real';d.dataset.post='';d.dataset.id='urn:li:activity:4';d.innerHTML='<b>Late Loader</b><p>This post arrived after page load, like the real infinite scroll.</p>';document.getElementById('feed').appendChild(d)},1500)</script>
+</body></html>
