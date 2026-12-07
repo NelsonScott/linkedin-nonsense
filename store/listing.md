@@ -5,11 +5,12 @@ for both stores unless a section says otherwise.
 
 ## Name
 
-Nonsense for LinkedIn
+LinkedIn Nonsense
 
-(Comes from `manifest.json`. LinkedIn's brand rules say a third party's product name must not lead
-with their name or suggest they endorse it. "LinkedIn Nonsense" leads with it, so it is the riskier
-form. To switch back, see `CLAUDE.md`.)
+(Comes from `manifest.json`. Scott's choice on Dec 6 2026, knowing the risk: LinkedIn's brand rules
+say a third party's product name must not lead with their name or suggest they endorse it, so a
+store reviewer may ask for a rename. The fallback is "Nonsense for LinkedIn"; how to switch is in
+`CLAUDE.md`. The "Not affiliated" line at the end of the long description stays either way.)
 
 ## Short description
 

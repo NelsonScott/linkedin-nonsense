@@ -67,7 +67,7 @@ try {
   // Promo tiles: plain HTML, the icon and the name, nothing from LinkedIn.
   const tile = (w, h, big) => `<!doctype html><html><body style="margin:0;width:${w}px;height:${h}px;background:#1d1d1d;display:flex;align-items:center;justify-content:center;gap:${big ? 48 : 22}px;font-family:system-ui,sans-serif;color:#fff">
     <img src="${base}/icon.png" style="width:${big ? 220 : 110}px;height:${big ? 220 : 110}px">
-    <div><div style="font-size:${big ? 64 : 30}px;font-weight:700;line-height:1.1">${name.replace(' for ', '<br>for ')}</div>
+    <div><div style="font-size:${big ? 64 : 30}px;font-weight:700;line-height:1.1">${name.replace(' ', '<br>')}</div>
     <div style="font-size:${big ? 28 : 15}px;color:#f2b400;margin-top:${big ? 18 : 10}px">Your feed, replaced with nonsense.</div></div></body></html>`;
   for (const [w, h, big, file] of [[440, 280, false, 'promo-small-440x280.png'], [1400, 560, true, 'promo-marquee-1400x560.png']]) {
     await p.setViewport({ width: w, height: h });

@@ -2,7 +2,7 @@
 
 <img src="store/icon-512.png" width="96" alt="">
 
-# Nonsense for LinkedIn
+# LinkedIn Nonsense
 
 **A browser extension that replaces the posts in your LinkedIn feed with harmless nonsense.**
 Random Wikipedia articles, corporate poetry from people who do not exist, and pictures of nothing

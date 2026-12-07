@@ -10,8 +10,9 @@ Version 1.0.0. Bump `version` in `manifest.json` and rebuild for any later uploa
 
 ## 0. Before anything
 
-1. Read `README.md`, `PRIVACY.md` and `store/listing.md`. Decide the name: "Nonsense for LinkedIn"
-   (what the packages use now, safer) or "LinkedIn Nonsense" (see `CLAUDE.md` to switch).
+1. Read `README.md`, `PRIVACY.md` and `store/listing.md`. The packages ship as "LinkedIn Nonsense"
+   (chosen Dec 6). If a store rejects the name, switch to "Nonsense for LinkedIn" (see `CLAUDE.md`),
+   rebuild, bump `version`, resubmit.
 2. Optional but worth it: in your own Chrome, `chrome://extensions`, Developer mode, Load unpacked,
    pick `dist/chrome`, open your feed and check the posts are covered. The selectors were last checked
    against the live feed in September; the mock tests cannot catch a LinkedIn markup change.

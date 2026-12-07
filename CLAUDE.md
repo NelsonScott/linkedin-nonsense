@@ -1,11 +1,15 @@
-# Nonsense for LinkedIn: agent notes
+# LinkedIn Nonsense: agent notes
 
 MV3 browser extension, one source tree for Chrome and Firefox (142+). Covers posts in the LinkedIn
 feed with nonsense cards (random Wikipedia article or generated corporate poem). Plain JS, no build
 step, no dependencies at runtime.
 
-- Product name lives ONLY in `manifest.json` `name`; the badge title and the in-page banner read it
-  with `runtime.getManifest().name`. Repo and add-on id keep `linkedin-nonsense`.
+- Product name lives in `manifest.json` `name` (and `action.default_title`); the badge title, the
+  in-page banner and the promo tiles read it from the manifest. Repo and add-on id keep `linkedin-nonsense`.
+- Name is "LinkedIn Nonsense": Scott's choice on Dec 6 2026, with the known risk that LinkedIn's brand
+  rules (their name must not lead) get it rejected. Fallback "Nonsense for LinkedIn": change `name` +
+  `action.default_title`, README title, PRIVACY, `store/` text, rebuild, rerun `store-assets.mjs`.
+  Keep the "Not affiliated with or endorsed by LinkedIn" line in the listing and README.
 - `manifest.json` is the cross-browser dev manifest. `scripts/build.sh` writes per-store copies:
   Chrome gets `background.service_worker` only and no `browser_specific_settings` / `default_area`;
   Firefox gets `background.scripts` only. It refuses a localhost match or a description over 132 chars.

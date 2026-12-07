@@ -1,6 +1,6 @@
 # Privacy policy
 
-Nonsense for LinkedIn collects no data. Last updated December 6, 2026.
+LinkedIn Nonsense collects no data. Last updated December 6, 2026.
 
 - It does not read, store or send the contents of your LinkedIn feed, your profile, your messages or
   anything else on the page. It only hides posts and puts a card on top.
