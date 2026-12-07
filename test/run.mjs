@@ -2,7 +2,8 @@
 // Serves a mock feed (LinkedIn class names + LinkedIn-like CSP header) on 127.0.0.1, loads a
 // TEST COPY of the built store package (dist/chrome or dist/firefox, run scripts/build.sh first) whose
 // manifest additionally matches http://127.0.0.1/* (the shipped manifest matches linkedin.com only), and asserts: posts covered, late post covered, banner,
-// Wikipedia card fetched despite page CSP, toggle off restores the real posts, toggle on re-covers.
+// Wikipedia card fetched despite page CSP, news sidebar replaced (and nothing else in the sidebar),
+// toggle off restores the real posts and news, toggle on re-covers.
 //   /usr/bin/node run.mjs [chrome|firefox|both]
 import puppeteer from 'puppeteer-core';
 import { createServer } from 'node:http';
@@ -53,6 +54,11 @@ const stats = (p) => p.evaluate(() => {
     wiki: document.querySelectorAll('.ln-src').length,
     banner: vis(document.querySelector('.ln-banner')),
     sample: document.querySelector('.ln-body')?.textContent.slice(0, 80),
+    newsCards: document.querySelectorAll('.ln-news').length,
+    newsItems: document.querySelectorAll('.ln-news li').length,
+    newsRealVisible: [...document.querySelectorAll('[data-story]')].filter(vis).length,
+    newsHeadlines: [...document.querySelectorAll('.ln-news .ln-news-h')].map((e) => e.textContent).join(' | '),
+    sideUntouched: vis(document.querySelector('#decoy li')) && !document.querySelector('#decoy .ln-news') && vis(document.querySelector('#not-side p')) && !document.querySelector('#not-side .ln-news'),
   };
 });
 
@@ -78,6 +84,9 @@ async function run(name) {
     check('banner shown', s.banner, s);
     check('post outside the feed container untouched', s.outsideUntouched, s);
     check('Wikipedia card fetched despite page CSP connect-src', s.wiki >= 1, s);
+    check('news module replaced by one card of 5 made-up headlines, real stories hidden', s.newsCards === 1 && s.newsItems === 5 && s.newsRealVisible === 0, s);
+    check('other sidebar section and a "Top stories" heading outside the sidebar untouched', s.sideUntouched, s);
+    const firstNews = s.newsHeadlines;
     await p.screenshot({ path: resolve(here, `shot-${name}-on.png`), fullPage: true });
 
     // Toggle OFF. Chrome: fire the real action.onClicked event in the service worker.
@@ -86,12 +95,14 @@ async function run(name) {
     await toggle(); await sleep(800);
     s = await stats(p); console.log('  off:', JSON.stringify(s));
     check('toggle off: real posts back, no cards, no banner', s.realVisible === 5 && s.cards === 0 && !s.banner, s);
+    check('toggle off: real news back, no news card', s.newsCards === 0 && s.newsRealVisible === 5 && s.sideUntouched, s);
     await p.reload({ waitUntil: 'load' }); await sleep(2500);
     s = await stats(p); console.log('  off+reload:', JSON.stringify(s));
     check('stays off after reload', s.realVisible === 5 && s.cards === 0, s);
     await toggle(); await sleep(1500);
     s = await stats(p); console.log('  on again:', JSON.stringify(s));
     check('toggle on again: covered without reload', s.covered === 5 && s.realVisible === 0 && s.banner, s);
+    check('toggle on again: news replaced, with different headlines', s.newsCards === 1 && s.newsItems === 5 && s.newsRealVisible === 0 && s.newsHeadlines !== firstNews, s);
   } finally { await b.close().catch(() => {}); }
   return fails;
 }

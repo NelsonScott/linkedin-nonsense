@@ -13,5 +13,16 @@
 <!-- outside the feed container: must NOT be touched (e.g. a post on a profile page) -->
 <div id="outside" class="feed-shared-update-v2 real" data-urn="urn:li:activity:99"><b>Not In Feed</b><p>Leave me alone.</p></div>
 </main>
+<!-- right sidebar. News module in the hashed-class style: no id, found only by its heading text. -->
+<aside id="side" style="max-width:300px;margin:0 auto">
+  <div class="a1b2"><div class="c3d4"><div class="e5"><h2>LinkedIn News</h2><h3>Top stories</h3></div>
+    <ul><li data-story><a href="#">Real headline one</a><span>2h ago</span></li><li data-story><a href="#">Real headline two</a><span>3h ago</span></li>
+    <li data-story><a href="#">Real headline three</a><span>5h ago</span></li><li data-story><a href="#">Real headline four</a><span>1d ago</span></li>
+    <li data-story><a href="#">Real headline five</a><span>1d ago</span></li></ul></div></div>
+  <!-- another sidebar section: must NOT be touched -->
+  <div id="decoy" class="a1b2"><h2>Add to your feed</h2><ul><li><a href="#">Someone to follow</a></li><li><a href="#">Another one</a></li></ul></div>
+</aside>
+<!-- a "Top stories" heading outside any sidebar: must NOT be touched -->
+<section id="not-side"><h2>Top stories</h2><p>Not the sidebar.</p><p>Leave it.</p></section>
 <script>setTimeout(()=>{const d=document.createElement('div');d.className='feed-shared-update-v2 real';d.dataset.post='';d.dataset.id='urn:li:activity:4';d.innerHTML='<b>Late Loader</b><p>This post arrived after page load, like the real infinite scroll.</p>';document.getElementById('feed').appendChild(d)},1500)</script>
 </body></html>

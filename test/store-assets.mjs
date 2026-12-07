@@ -53,14 +53,15 @@ try {
   await sleep(7000);
   const cards = await p.$$eval('.ln-card', (c) => c.length);
   const wiki = await p.$$eval('.ln-src', (c) => c.length);
-  if (cards !== 4 || wiki < 1) throw new Error(`expected 4 cards and a Wikipedia card, got ${cards} / ${wiki}`);
+  const news = await p.$$eval('.ln-news li', (c) => c.length);
+  if (cards !== 4 || wiki < 1 || news !== 5) throw new Error(`expected 4 cards, a Wikipedia card and 5 headlines, got ${cards} / ${wiki} / ${news}`);
   await p.screenshot({ path: join(store, 'screenshot-1-on.png') });
   await p.screenshot({ path: join(docs, 'after.png'), clip: { x: 315, y: 62, width: 575, height: 700 } });
   await p.evaluate(() => window.scrollTo(0, document.querySelectorAll('.ln-card')[1].getBoundingClientRect().top + scrollY - 70)); await sleep(1500);
   await p.screenshot({ path: join(store, 'screenshot-2-poems.png') });
   await p.evaluate(() => window.scrollTo(0, 0));
   await toggle(); await sleep(800);
-  if (await p.$$eval('.ln-card', (c) => c.length)) throw new Error('toggle off left cards behind');
+  if (await p.$$eval('.ln-card, .ln-news', (c) => c.length)) throw new Error('toggle off left cards behind');
   await p.screenshot({ path: join(store, 'screenshot-3-off.png') });
   await p.screenshot({ path: join(docs, 'before.png'), clip: { x: 315, y: 62, width: 575, height: 700 } });
 
@@ -74,5 +75,5 @@ try {
     await p.goto(`${base}/blank`); await p.setContent(tile(w, h, big), { waitUntil: 'load' });
     await p.screenshot({ path: join(store, file) });
   }
-  console.log(`ok: ${cards} cards (${wiki} from Wikipedia), toggle off clean; images written to store/ and docs/`);
+  console.log(`ok: ${cards} cards (${wiki} from Wikipedia), ${news} headlines, toggle off clean; images written to store/ and docs/`);
 } finally { await b.close().catch(() => {}); srv.close(); rmSync(work, { recursive: true, force: true }); }

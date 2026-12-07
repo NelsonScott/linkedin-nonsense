@@ -26,13 +26,13 @@ Replaces the posts in your LinkedIn feed with harmless nonsense: random Wikipedi
 
 Replaces the posts in your LinkedIn feed with harmless nonsense.
 
-Every post becomes a card: either a random Wikipedia article or a short corporate poem from someone who does not exist ("Head of Circling Back", "Fractional Visionary"). Posts that load as you scroll get covered too.
+Every post becomes a card: either a random Wikipedia article or a short corporate poem from someone who does not exist ("Head of Circling Back", "Fractional Visionary"). Posts that load as you scroll get covered too. The news box on the right gets five made-up headlines instead, mostly about AI, sometimes crypto, new on every load.
 
 I still use LinkedIn for messages and jobs. I just did not want the feed. This is one of a few small tools I am making to take the algorithm out of the things I open every day.
 
-What it does not touch: messages, jobs, notifications, search, profiles and company pages. The real posts are hidden, not deleted, so LinkedIn keeps working and nothing is lost.
+What it does not touch: messages, jobs, notifications, search, profiles and company pages. The real posts and news are hidden, not deleted, so LinkedIn keeps working and nothing is lost.
 
-Click the ?! button in the toolbar to turn it off. The real posts come back right away, no reload. Click again to turn it back on.
+Click the ?! button in the toolbar to turn it off. The real posts and news come back right away, no reload. Click again to turn it back on.
 
 Privacy: it collects nothing. No account, no analytics, no tracking. It never reads or sends what is in your feed. To fill some cards it asks Wikipedia for a random article, without cookies, and some poems show a random photo from picsum.photos. The only thing it stores is whether it is on or off.
 
@@ -66,7 +66,7 @@ Not affiliated with or endorsed by LinkedIn. LinkedIn is a trademark of LinkedIn
 
 Screenshot captions (AMO lets you add one per image):
 
-1. Each post in the feed becomes a random Wikipedia article or a fake corporate poem.
+1. Each post in the feed becomes a random Wikipedia article or a fake corporate poem. The news is made up too.
 2. Corporate poetry from people who do not exist.
 3. Turned off: the real feed, back without a reload.
 
@@ -77,12 +77,12 @@ logo, no real people. Regenerate with `cd test && node store-assets.mjs`.
 
 Single purpose:
 
-Replaces the posts in the LinkedIn feed with nonsense cards (random Wikipedia articles and generated parody text), with a toolbar button to turn that off and on.
+Replaces the posts in the LinkedIn feed and its news box with nonsense (random Wikipedia articles and generated parody text), with a toolbar button to turn that off and on.
 
 Permission justifications:
 
 - storage: Remembers one setting, whether the user turned the extension off, so it stays off after a reload.
-- Host permission https://www.linkedin.com/*: The content script runs on LinkedIn pages to find the feed and put a card over each post. It does not read or send the contents of the page.
+- Host permission https://www.linkedin.com/*: The content script runs on LinkedIn pages to find the feed and put a card over each post and the news box. It does not read or send the contents of the page.
 
 Are you using remote code? No, I am not using remote code. (All JavaScript is in the package. The Wikipedia API returns JSON that is shown as text.)
 

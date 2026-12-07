@@ -3,7 +3,8 @@
 LinkedIn Nonsense collects no data. Last updated December 6, 2026.
 
 - It does not read, store or send the contents of your LinkedIn feed, your profile, your messages or
-  anything else on the page. It only hides posts and puts a card on top.
+  anything else on the page. It only hides posts and the news box and puts its own cards there. The poems and headlines are
+  made on your computer.
 - It stores one setting, whether it is on or off, in your browser's local extension storage. That
   never leaves your browser.
 - It has no account, no analytics, no tracking, no ads and no server of its own.

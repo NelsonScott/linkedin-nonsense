@@ -25,7 +25,7 @@ tools I am making to take the algorithm out of the things I open every day.
 - **Chrome, Edge, Brave:** Chrome Web Store <!-- STORE-LINK-CHROME -->(link once it is approved)
 - **Firefox 142 or newer:** Firefox Add-ons <!-- STORE-LINK-FIREFOX -->(link once it is approved)
 
-From source, if you want to read it first (about 130 lines of JavaScript):
+From source, if you want to read it first (about 210 lines of JavaScript):
 
 - Chrome: `chrome://extensions`, turn on Developer mode, Load unpacked, pick this folder.
   Chrome shows a warning about `background.scripts` and `browser_specific_settings`. Those are the
@@ -38,7 +38,8 @@ From source, if you want to read it first (about 130 lines of JavaScript):
 
 Open your feed. A line at the top says the extension is on, and every post, including the ones that
 load as you scroll, is now a nonsense card. Half of them are a random Wikipedia article, the rest are
-generated corporate poetry.
+generated corporate poetry. The news box on the right is replaced too, with five made-up headlines,
+mostly about AI, sometimes crypto. They change every time the page loads.
 
 Click the **?!** button in the toolbar to turn it off. The real posts come back right away, no reload,
 and the button shows `off`. Click again to turn it back on. The setting is remembered. There is no
@@ -46,8 +47,8 @@ options page.
 
 ## What it does not touch
 
-Only posts in the main feed are covered. Messages, jobs, notifications, search, profiles and company
-pages are left alone. The real posts are hidden, not deleted, so LinkedIn keeps working normally and
+Only posts in the main feed and the news box next to it are covered. Messages, jobs, notifications, search, profiles and company
+pages are left alone. The real posts and news are hidden, not deleted, so LinkedIn keeps working normally and
 turning the extension off puts everything back.
 
 ## Privacy
@@ -77,12 +78,14 @@ Full policy: [PRIVACY.md](PRIVACY.md).
 
 - `content.js` finds the feed and adds a nonsense card to each post. The CSS hides the post's own
   content while the card is there. A `MutationObserver` covers posts that load later, and the
-  toolbar toggle adds or removes the cards live.
-- `nonsense.js` makes the poems, names and job titles. Pure functions, no network.
+  toolbar toggle adds or removes the cards live. It also looks for the news box in the sidebar (by
+  its id, or a heading that reads "LinkedIn News", "Top stories" or "Today's news") and puts made-up
+  headlines in it. If it finds no such box, it leaves the sidebar alone.
+- `nonsense.js` makes the poems, names, job titles and headlines. Pure functions, no network.
 - `background.js` handles the toolbar button and fetches the Wikipedia article. That fetch happens
   in the background script because Firefox applies LinkedIn's content security policy to requests
   made from the page, and that policy does not allow Wikipedia.
-- The selectors are at the top of `content.js` (`FEED`, `POST`). If LinkedIn changes its markup and
+- The selectors are at the top of `content.js` (`FEED`, `POST`, `NEWS`). If LinkedIn changes its markup and
   the feed shows through again, that is the one place to fix.
 
 ## Development
@@ -98,7 +101,8 @@ node store-assets.mjs                 # store screenshots and promo tiles
 `run.mjs` loads the built packages into real Chrome and Firefox (headless, each in a fresh profile)
 against `test/mock-feed.html`, served with a LinkedIn-like content security policy. It checks that
 every post is covered exactly once, a post added later is covered, nothing outside the feed is
-touched, a Wikipedia card gets through the page's CSP, and the toggle turns it off and on without a
+touched, a Wikipedia card gets through the page's CSP, the news box gets five headlines while the
+rest of the sidebar stays as it was, and the toggle turns it off and on without a
 reload. The test copy also matches `127.0.0.1`; the shipped manifest only matches `www.linkedin.com`,
 and `build.sh` refuses to build otherwise.
 

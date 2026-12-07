@@ -14,6 +14,10 @@ step, no dependencies at runtime.
   Chrome gets `background.service_worker` only and no `browser_specific_settings` / `default_area`;
   Firefox gets `background.scripts` only. It refuses a localhost match or a description over 132 chars.
 - Selectors: `FEED` and `POST` at the top of `content.js`. LinkedIn's markup changes; re-probe there first.
+- News sidebar (added Dec 6 2026): `NEWS` ids plus a heading-text match ("LinkedIn News", "Top stories",
+  "Today's news") inside an `aside` / `[role="complementary"]`, climbing to the box that holds no other
+  section heading. Never checked against the live site; does nothing if no match. Headlines:
+  `Nonsense.headlines()` in `nonsense.js`, templates only, no real people or companies.
 - Tests: `scripts/build.sh && cd test && node run.mjs` (real headless Chrome + Firefox, throwaway
   profiles, loads `dist/chrome` / `dist/firefox`). Lint: `npx web-ext lint --source-dir ../dist/firefox`.
   Store images: `node store-assets.mjs` (seeded, fixed Wikipedia titles).
