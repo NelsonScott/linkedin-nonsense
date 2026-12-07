@@ -1,4 +1,11 @@
-node_modules
+node_modules/
 dist/
-test/shot-*.png
 web-ext-artifacts/
+test/shot-*.png
+/CLAUDE.local.md
+.env
+.env.*
+*.log
+*.swp
+.vscode/
+.idea/
