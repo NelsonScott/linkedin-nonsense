@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "LinkedIn Nonsense",
-  "version": "0.2.1",
-  "description": "Replaces the LinkedIn feed with harmless nonsense: random Wikipedia facts, generated corporate poetry, and pictures of nothing in particular.",
+  "name": "Nonsense for LinkedIn",
+  "version": "1.0.0",
+  "description": "Replaces the posts in your LinkedIn feed with harmless nonsense: random Wikipedia articles and fake corporate poetry.",
+  "homepage_url": "https://github.com/NelsonScott/linkedin-nonsense",
   "permissions": [
     "storage"
   ],
@@ -25,7 +26,7 @@
     }
   ],
   "action": {
-    "default_title": "LinkedIn Nonsense: click to toggle",
+    "default_title": "Nonsense for LinkedIn: click to toggle",
     "default_icon": {
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png",
@@ -40,6 +41,8 @@
     ]
   },
   "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
     "48": "icons/icon-48.png",
     "96": "icons/icon-96.png",
     "128": "icons/icon-128.png"
@@ -47,7 +50,7 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "linkedin-nonsense@scottnelson",
-      "strict_min_version": "127.0",
+      "strict_min_version": "142.0",
       "data_collection_permissions": {
         "required": [
           "none"

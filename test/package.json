@@ -1,1 +1,1 @@
-{"name":"linkedin-nonsense-test","private":true,"type":"module","dependencies":{"puppeteer-core":"^25.11.0"}}
+{"name":"linkedin-nonsense-test","private":true,"type":"module","dependencies":{"puppeteer-core":"^25.11.0"},"devDependencies":{"web-ext":"^10.9.0"}}

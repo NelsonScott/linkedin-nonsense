@@ -37,7 +37,7 @@
   function apply() {
     if (!enabled) return;
     for (const feed of document.querySelectorAll(FEED)) {
-      if (!feed.querySelector(':scope > .ln-banner')) feed.prepend(el('div', 'ln-banner', 'LinkedIn Nonsense is on: the feed below is fiction. Click the toolbar button to turn it off.'));
+      if (!feed.querySelector(':scope > .ln-banner')) feed.prepend(el('div', 'ln-banner', `${api.runtime.getManifest().name} is on: the feed below is fiction. Click the toolbar button to turn it off.`));
       for (const post of feed.querySelectorAll(POST)) {
         if (post.parentElement?.closest('.ln-replaced')) continue;       // nested match inside a covered post
         if (post.querySelector(':scope > .ln-card')) { post.classList.add('ln-replaced'); continue; }

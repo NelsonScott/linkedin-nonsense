@@ -1,7 +1,7 @@
 // Headless QA in real Chrome and real Firefox, each in a throwaway profile (never a live one).
 // Serves a mock feed (LinkedIn class names + LinkedIn-like CSP header) on 127.0.0.1, loads a
-// TEST COPY of the extension whose manifest additionally matches http://127.0.0.1/* (the shipped
-// manifest matches linkedin.com only), and asserts: posts covered, late post covered, banner,
+// TEST COPY of the built store package (dist/chrome or dist/firefox, run scripts/build.sh first) whose
+// manifest additionally matches http://127.0.0.1/* (the shipped manifest matches linkedin.com only), and asserts: posts covered, late post covered, banner,
 // Wikipedia card fetched despite page CSP, toggle off restores the real posts, toggle on re-covers.
 //   /usr/bin/node run.mjs [chrome|firefox|both]
 import puppeteer from 'puppeteer-core';
@@ -24,10 +24,11 @@ const srv = createServer((req, res) => {
 await new Promise((r) => srv.listen(0, '127.0.0.1', r));
 const url = `http://127.0.0.1:${srv.address().port}/feed/`;
 
-// Test copy of the extension with a localhost match added.
+// Test copy of a built package with a localhost match added.
 const work = mkdtempSync(join(tmpdir(), 'ln-nonsense-test-'));
-const ext = join(work, 'ext');
-for (const f of ['manifest.json', 'background.js', 'content.js', 'nonsense.js', 'nonsense.css', 'icons']) cpSync(join(root, f), join(ext, f), { recursive: true });
+function testCopy(name, dir = join(work, `ext-${name}`)) {
+const ext = dir;
+cpSync(join(root, 'dist', name), ext, { recursive: true });
 const m = JSON.parse(readFileSync(join(ext, 'manifest.json'), 'utf8'));
 m.content_scripts[0].matches.push('http://127.0.0.1/*');
 m.host_permissions.push('http://127.0.0.1/*');
@@ -37,10 +38,12 @@ m.content_scripts[0].js.push('test-hook.js');
 writeFileSync(join(ext, 'test-hook.js'), "document.addEventListener('ln-test-toggle', () => (globalThis.browser ?? chrome).runtime.sendMessage('ln-test-toggle'));\n");
 writeFileSync(join(ext, 'background.js'), readFileSync(join(ext, 'background.js'), 'utf8') + "\napi.runtime.onMessage.addListener((msg) => { if (msg === 'ln-test-toggle') toggle(); });\n");
 writeFileSync(join(ext, 'manifest.json'), JSON.stringify(m, null, 2));
+return ext;
+}
 
 const stats = (p) => p.evaluate(() => {
   const vis = (e) => !!e && getComputedStyle(e).display !== 'none' && e.getClientRects().length > 0;
-  const posts = [...document.querySelectorAll('#feed [data-post]')];
+  const posts = [...document.querySelectorAll('[data-post]')];
   return {
     posts: posts.length,
     covered: posts.filter((e) => e.querySelectorAll('.ln-card').length === 1 && vis(e.querySelector('.ln-card'))).length,
@@ -63,14 +66,14 @@ async function run(name) {
   const check = (label, ok, got) => { console.log(`  ${ok ? 'ok  ' : 'FAIL'} ${label}${ok ? '' : ' -> ' + JSON.stringify(got)}`); if (!ok) fails.push(label); };
   try {
     console.log(`\n[${name}] ${await b.version()}`);
-    const id = await b.installExtension(ext);
-    console.log(`  installed test copy, id=${id}`);
+    const id = await b.installExtension(testCopy(name));
+    console.log(`  installed test copy of dist/${name}, id=${id}`);
     const p = await b.newPage(); await p.setViewport({ width: 700, height: 1200 });
     p.on('pageerror', (e) => console.log('  PAGEERROR', e.message));
     await p.goto(url, { waitUntil: 'load' });
     await sleep(6000);                                   // late post arrives at 1.5 s; Wikipedia needs the network
     let s = await stats(p); console.log('  on :', JSON.stringify(s));
-    check('4 posts (nested classic, bare, componentkey, late-loaded) each covered by exactly one card', s.posts === 4 && s.covered === 4 && s.cards === 4, s);
+    check('5 posts (nested classic, bare, componentkey, update-card under mainFeed, late-loaded) each covered by exactly one card', s.posts === 5 && s.covered === 5 && s.cards === 5, s);
     check('no real post text visible', s.realVisible === 0, s);
     check('banner shown', s.banner, s);
     check('post outside the feed container untouched', s.outsideUntouched, s);
@@ -82,13 +85,13 @@ async function run(name) {
     const toggle = await makeToggle(name, b, id, p);
     await toggle(); await sleep(800);
     s = await stats(p); console.log('  off:', JSON.stringify(s));
-    check('toggle off: real posts back, no cards, no banner', s.realVisible === 4 && s.cards === 0 && !s.banner, s);
+    check('toggle off: real posts back, no cards, no banner', s.realVisible === 5 && s.cards === 0 && !s.banner, s);
     await p.reload({ waitUntil: 'load' }); await sleep(2500);
     s = await stats(p); console.log('  off+reload:', JSON.stringify(s));
-    check('stays off after reload', s.realVisible === 4 && s.cards === 0, s);
+    check('stays off after reload', s.realVisible === 5 && s.cards === 0, s);
     await toggle(); await sleep(1500);
     s = await stats(p); console.log('  on again:', JSON.stringify(s));
-    check('toggle on again: covered without reload', s.covered === 4 && s.realVisible === 0 && s.banner, s);
+    check('toggle on again: covered without reload', s.covered === 5 && s.realVisible === 0 && s.banner, s);
   } finally { await b.close().catch(() => {}); }
   return fails;
 }

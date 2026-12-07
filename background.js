@@ -10,7 +10,7 @@ async function syncBadge() {
   const on = await isEnabled();
   await api.action.setBadgeText({ text: on ? '' : 'off' });
   await api.action.setBadgeBackgroundColor({ color: '#666' });
-  await api.action.setTitle({ title: `LinkedIn Nonsense is ${on ? 'ON' : 'OFF'} (click to toggle)` });
+  await api.action.setTitle({ title: `${api.runtime.getManifest().name} is ${on ? 'on' : 'off'} (click to toggle)` });
 }
 async function toggle() {
   await api.storage.local.set({ enabled: !(await isEnabled()) });
