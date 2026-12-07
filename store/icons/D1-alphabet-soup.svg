@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="16" fill="#f4ebdd"/>
+  <g style="mix-blend-mode:multiply">
+    <path d="M12 64 H116 A52 44 0 0 1 12 64 Z" fill="#1fa36b" transform="translate(5 4)"/>
+    <path d="M12 64 H116 A52 44 0 0 1 12 64 Z" fill="#ff48b0"/>
+    <ellipse cx="64" cy="64" rx="52" ry="10" fill="#f2b400"/>
+  </g>
+  <g font-family="Georgia, 'DejaVu Serif', serif" font-weight="700" fill="#1d1d1d">
+    <text x="24" y="56" font-size="34" transform="rotate(-14 34 46)">A</text>
+    <text x="56" y="50" font-size="38" transform="rotate(10 66 38)">?</text>
+    <text x="86" y="58" font-size="32" transform="rotate(-6 96 48)">z</text>
+  </g></svg>

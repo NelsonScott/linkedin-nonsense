@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <path id="ring" d="M64 64 m-40 0 a40 40 0 1 1 80 0 a40 40 0 1 1 -80 0"/>
+    <mask id="worn"><rect width="128" height="128" fill="#fff"/>
+      <circle cx="30" cy="40" r="1.5" fill="#000"/><circle cx="88" cy="30" r="2.5" fill="#000"/><circle cx="100" cy="84" r="3.5" fill="#000"/><circle cx="44" cy="98" r="1.5" fill="#000"/><circle cx="70" cy="60" r="2.5" fill="#000"/><circle cx="22" cy="76" r="3.5" fill="#000"/><circle cx="60" cy="20" r="1.5" fill="#000"/><circle cx="96" cy="56" r="2.5" fill="#000"/><circle cx="52" cy="74" r="3.5" fill="#000"/><circle cx="80" cy="104" r="1.5" fill="#000"/>
+    </mask>
+  </defs>
+  <rect width="128" height="128" rx="16" fill="#fff4dc"/>
+  <g mask="url(#worn)" transform="rotate(-12 64 64)" fill="none" stroke="#c8102e">
+    <circle cx="64" cy="64" r="56" stroke-width="7"/>
+    <circle cx="64" cy="64" r="32" stroke-width="3"/>
+    <text font-family="'DejaVu Sans', Arial, sans-serif" font-weight="800" font-size="15" letter-spacing="2.4" fill="#c8102e" stroke="none"><textPath href="#ring">NONSENSE • NONSENSE • NONSENSE •</textPath></text>
+    <path d="M48 76 Q46 58 40 52 Q54 54 58 76 Z M80 76 Q82 58 88 52 Q74 54 70 76 Z M54 76 Q58 54 64 44 Q70 54 74 76 Z" fill="#c8102e" stroke="none"/>
+    <rect x="45" y="74" width="38" height="8" rx="3" fill="#c8102e" stroke="none"/>
+  </g></svg>
