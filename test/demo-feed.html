@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Feed (demo page)</title>
+<!-- A made-up feed page for store screenshots. Uses the class names the extension looks for, nothing else
+     from LinkedIn: no logo, no real people, no real posts. -->
+<style>
+  body { margin: 0; background: #f4f2ee; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f1f1f; }
+  .top { height: 52px; background: #fff; border-bottom: 1px solid #ddd; display: flex; align-items: center; gap: 28px; padding: 0 calc(50% - 560px); font-size: 13px; color: #666; }
+  .top .search { width: 260px; height: 32px; border-radius: 4px; background: #eef3f8; }
+  .top span { margin-left: auto; } .top span ~ span { margin-left: 0; }
+  .wrap { display: grid; grid-template-columns: 225px 555px 300px; gap: 20px; justify-content: center; padding-top: 22px; }
+  .box { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 14px; }
+  .me .av { width: 64px; height: 64px; border-radius: 50%; background: #c9d1d9; margin: 0 auto 10px; }
+  .me .ln { height: 10px; background: #e6e6e6; border-radius: 5px; margin: 8px 12px; }
+  .news h4 { margin: 0 0 10px; font-size: 15px; } .news p { margin: 0 0 10px; font-size: 13px; color: #444; }
+  .post { background: #fff; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 8px; padding: 14px 16px; }
+  .post .h { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+  .post .av { width: 48px; height: 48px; border-radius: 50%; background: #b9c4cf; flex: none; }
+  .post b { font-size: 14px; } .post small { display: block; color: #666; font-size: 12px; }
+  .post p { font-size: 14px; line-height: 1.45; margin: 0; white-space: pre-line; }
+  .post .img { height: 260px; border-radius: 6px; margin-top: 10px; background: linear-gradient(135deg, #d9dee4, #b8c2cc); }
+  .post .bar { display: flex; justify-content: space-around; color: #666; font-size: 13px; border-top: 1px solid #eee; margin-top: 12px; padding-top: 10px; }
+</style></head>
+<body>
+<div class="top"><div class="search"></div><span>Home</span><span>Network</span><span>Jobs</span><span>Messaging</span><span>Notifications</span></div>
+<div class="wrap">
+  <aside><div class="box me"><div class="av"></div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:50%"></div></div></aside>
+  <main><div class="scaffold-finite-scroll__content">
+    <div class="feed-shared-update-v2"><div class="post"><div class="h"><div class="av"></div><div><b>Chad Pemberton</b><small>Founder | Speaker | Visionary</small></div></div>
+      <p>I fired my whole team today.
+
+And then I rehired them, because that is what leadership is.
+
+Here are 9 lessons from the hardest 4 minutes of my career. 🧵</p><div class="img"></div><div class="bar"><span>Like</span><span>Comment</span><span>Repost</span><span>Send</span></div></div></div>
+    <div class="feed-shared-update-v2"><div class="post"><div class="h"><div class="av"></div><div><b>Dana Whitfield</b><small>Helping brands tell their story</small></div></div>
+      <p>My toddler spilled juice this morning. Here is what it taught me about B2B sales.</p><div class="bar"><span>Like</span><span>Comment</span><span>Repost</span><span>Send</span></div></div></div>
+    <div class="feed-shared-update-v2"><div class="post"><div class="h"><div class="av"></div><div><b>Promoted</b><small>Sponsored</small></div></div>
+      <p>Is your synergy leaving value on the table? Book a demo.</p><div class="img"></div></div></div>
+    <div class="feed-shared-update-v2"><div class="post"><div class="h"><div class="av"></div><div><b>Greg Thornbury</b><small>Ex-everything</small></div></div>
+      <p>Agree?</p></div></div>
+  </div></main>
+  <aside><div class="box news"><h4>Today's news</h4><p>Remote work is over, again</p><p>Five habits of people who post daily</p><p>Why everyone is a founder now</p></div></aside>
+</div>
+</body></html>
