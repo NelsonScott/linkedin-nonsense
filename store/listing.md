@@ -32,7 +32,7 @@ I still use LinkedIn for messages and jobs. I just did not want the feed. This i
 
 What it does not touch: messages, jobs, notifications, search, profiles and company pages. The real posts and news are hidden, not deleted, so LinkedIn keeps working and nothing is lost.
 
-Click the ?! button in the toolbar to turn it off. The real posts and news come back right away, no reload. Click again to turn it back on.
+Click the jester hat button in the toolbar to turn it off. The real posts and news come back right away, no reload. Click again to turn it back on.
 
 Privacy: it collects nothing. No account, no analytics, no tracking. It never reads or sends what is in your feed. To fill some cards it asks Wikipedia for a random article, without cookies, and some poems show a random photo from picsum.photos. The only thing it stores is whether it is on or off.
 

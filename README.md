@@ -41,7 +41,7 @@ load as you scroll, is now a nonsense card. Half of them are a random Wikipedia 
 generated corporate poetry. The news box on the right is replaced too, with five made-up headlines,
 mostly about AI, sometimes crypto. They change every time the page loads.
 
-Click the **?!** button in the toolbar to turn it off. The real posts come back right away, no reload,
+Click the jester hat button in the toolbar to turn it off. The real posts come back right away, no reload,
 and the button shows `off`. Click again to turn it back on. The setting is remembered. There is no
 options page.
 

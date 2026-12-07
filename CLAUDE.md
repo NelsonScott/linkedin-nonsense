@@ -21,9 +21,10 @@ step, no dependencies at runtime.
 - Tests: `scripts/build.sh && cd test && node run.mjs` (real headless Chrome + Firefox, throwaway
   profiles, loads `dist/chrome` / `dist/firefox`). Lint: `npx web-ext lint --source-dir ../dist/firefox`.
   Store images: `node store-assets.mjs` (seeded, fixed Wikipedia titles).
-- Icons: `scripts/icons.py` draws the shipped amber ?! icon. No LinkedIn blue, no LinkedIn logo shape.
-  Candidates for a new one (Dec 6 2026, Scott found ?! "fine but not great"): `store/icons/sheet.html`
-  plus SVG sources, both written by `scripts/icon-sheet.mjs`. Not wired into the build until he picks.
+- Icons: `scripts/icons.py` draws the shipped jester hat (candidate A1, Scott's pick Dec 6 2026) with
+  PIL from the geometry of `store/icons/A1-jester-hat.svg`; 16 and 32 px use a simplified hat so they
+  stay crisp. Rerun it, then `node store-assets.mjs`, after any change. No LinkedIn blue, no LinkedIn
+  logo shape. The other candidates stay in `store/icons/` (sheet from `scripts/icon-sheet.mjs`).
 - Store listing text and the submit checklist: `store/`. Bump `version` in `manifest.json` for every
   store upload.
 - Copy (README, store text): plain, short, no em or en dashes, no marketing words. Write "Twitter", never "X".
